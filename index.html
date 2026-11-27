@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaul Run | EduRemaja</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{
+ --forest:#102b25;--forest2:#183b31;--leaf:#315d45;--mint:#b9d8bd;
+ --cream:#f6f2e7;--gold:#e9bd68;--coral:#e87963;--ink:#19352d;
+ --card:#fffdf7;--muted:#718078;--line:#dce5d8;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--forest)}
+body{
+ margin:0;min-height:100vh;color:var(--cream);
+ font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse at 50% -10%,rgba(105,158,111,.34),transparent 48%),
+ linear-gradient(160deg,#102b25 0%,#17392f 58%,#0c211d 100%);
+}
+main{max-width:520px;margin:0 auto;padding:26px 16px 34px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brand-mark{
+ width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#eac779,#d99b4c);color:#17372d;
+ box-shadow:0 6px 18px #081b1670;font-size:20px
+}
+.brand small{display:block;color:#b7c9b9;font-size:.65rem;letter-spacing:2px;font-weight:600}
+h1{font-size:2rem;line-height:1;margin:0;font-weight:800;letter-spacing:-1px}
+.lead{color:#c1d2c3;margin:9px 0 18px;font-size:.86rem;line-height:1.55;max-width:390px}
+.hud{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+ padding:11px 14px;margin-bottom:10px;border:1px solid #ffffff20;
+ border-radius:17px;background:linear-gradient(135deg,#ffffff14,#ffffff08);
+ box-shadow:0 10px 24px #061b1740;backdrop-filter:blur(10px);
+ font-size:.78rem;font-weight:600;color:#e9f1e8
+}
+#hr{color:#ff8d7b;font-size:1.2rem;letter-spacing:2px;white-space:nowrap}
+#qn{text-align:center;color:#f0d18b}
+#sc{text-align:right;white-space:nowrap}
+.stage{
+ position:relative;width:100%;aspect-ratio:360/600;overflow:hidden;
+ border:3px solid #d8bd7b;border-radius:25px;background:#9fc6d3;
+ box-shadow:0 18px 42px #06181280,0 0 0 6px #ffffff0b;
+ touch-action:none
+}
+canvas{width:100%;height:100%;display:block;image-rendering:auto}
+.ov{
+ position:absolute;inset:0;background:rgba(7,24,19,.72);
+ display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;
+ backdrop-filter:blur(7px)
+}
+.card{
+ background:linear-gradient(155deg,#fffef9,#f1f4e9);color:var(--ink);
+ border:1px solid #fff;border-radius:22px;padding:20px;width:100%;
+ max-height:100%;overflow:auto;box-shadow:0 20px 55px #06181270
+}
+.card h2{font-size:1.02rem;line-height:1.5;margin:0 0 14px;font-weight:800}
+.card h3{font-size:1.55rem;margin:0 0 8px;color:#204a39}
+.k{color:#748276;font-size:.75rem;margin:0 0 8px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.card p{margin:0 0 12px;font-size:.88rem;line-height:1.6}
+button{font:inherit;font-weight:700;cursor:pointer}
+.opt{
+ display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:9px;
+ border-radius:14px;border:1.5px solid #d9e3d6;background:#fff;color:#254638;
+ font-size:.85rem;line-height:1.45;transition:transform .15s,border-color .15s,background .15s
+}
+.opt:active{transform:scale(.985)}
+.opt.good{border-color:#4d9b69;background:#e3f4e5;color:#245c38}
+.opt.bad{border-color:#df7865;background:#fff0ec;color:#9c4033}
+.go{
+ padding:12px 24px;border-radius:999px;border:0;
+ background:linear-gradient(135deg,#eac779,#d9a44e);color:#18392d;
+ font-size:.94rem;box-shadow:0 6px 16px #a7773038
+}
+.fb{padding:11px 13px;border-radius:13px;background:#eaf0df;margin:6px 0 14px;font-size:.83rem;line-height:1.55}
+.pad{display:flex;gap:10px;margin-top:13px}
+.pad button{
+ flex:1;padding:13px 0;font-size:1.2rem;border-radius:15px;
+ border:1px solid #ffffff2a;background:linear-gradient(145deg,#315a49,#204536);
+ color:#f8f3e6;box-shadow:0 7px 15px #06181250
+}
+.pad button:active{transform:translateY(2px);background:#49765a}
+.note{color:#a9c0b0;font-size:.72rem;text-align:center;line-height:1.5;margin:11px 0 0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:390px){main{padding:18px 12px 26px}h1{font-size:1.75rem}.stage{border-radius:20px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><div class="brand-mark">✦</div><div><small>EDUREMAJA PRESENTS</small><h1>Gaul Run</h1></div></div>
+<p class="lead">Jelajahi jalanmu sendiri. Hindari rintangan, kumpulkan poin, dan buktikan kamu berani menentukan batasan.</p>
+<div class="hud"><span id="hr" aria-label="Nyawa"></span><span id="qn"></span><span id="sc"></span></div>
+<div class="stage" id="stg"><canvas id="c" width="360" height="600"></canvas><div class="ov" id="ov"></div></div>
+<div class="pad"><button id="bl" aria-label="Geser kiri">◀</button><button id="bj" aria-label="Lompat">▲</button><button id="br" aria-label="Geser kanan">▶</button></div>
+<p class="note">Keyboard: ← → untuk pindah jalur, ↑ atau spasi untuk lompat. Di ponsel: geser layar atau ketuk tombol.</p>
+</main>
+<script>
+var Q=[
+{q:"Temanmu mengajak mencoba rokok atau vape supaya “dianggap keren”. Sikap terbaik kamu?",o:["Ikut sekali saja supaya diterima","Menolak dengan tegas dan menjauh dari ajakan itu","Pura-pura setuju, lalu mencoba sendirian"],a:1,e:"Menolak itu hak kamu. Teman yang baik tidak memaksa, dan kamu tidak perlu berbuat berisiko demi diterima."},
+{q:"Mana ciri pertemanan yang sehat?",o:["Saling menghargai pilihan dan batasan masing-masing","Harus ikut semua kegiatan, apa pun risikonya","Mengancam menjauh kalau ada yang menolak"],a:0,e:"Pertemanan yang sehat saling menghormati. Paksaan dan ancaman adalah tanda pertemanan yang tidak sehat."},
+{q:"Takut ditinggalkan teman lalu menuruti ajakan berisiko disebut…",o:["Kerja sama tim","Tekanan teman sebaya","Kompetisi sehat"],a:1,e:"Tekanan teman sebaya (peer pressure) membuat seseorang mengikuti ajakan demi diterima, padahal belum tentu aman."},
+{q:"Salah satu faktor yang bisa mendorong remaja terjerumus pergaulan bebas adalah…",o:["Kurangnya komunikasi dan pengawasan di keluarga","Punya banyak kegiatan positif","Dekat dengan guru dan orang tua"],a:0,e:"Kurangnya komunikasi di rumah bisa membuat remaja mencari perhatian dan penerimaan di tempat yang belum tentu aman."},
+{q:"Faktor lain yang bisa memengaruhi remaja adalah…",o:["Mengenali diri dan batasan sendiri","Rasa ingin tahu tanpa memahami risikonya","Punya tujuan dan cita-cita yang jelas"],a:1,e:"Rasa penasaran itu wajar, tetapi mencoba hal berisiko tanpa tahu dampaknya bisa merugikan diri sendiri."},
+{q:"Penyalahgunaan narkoba pada remaja berdampak…",o:["Meningkatkan prestasi belajar","Merusak kesehatan fisik dan mental serta masa depan","Membuat percaya diri secara permanen"],a:1,e:"Narkoba merusak tubuh dan otak, memicu ketergantungan, dan mengganggu sekolah serta hubungan dengan keluarga."},
+{q:"Minum alkohol di usia remaja berisiko karena…",o:["Mengganggu perkembangan otak dan menurunkan kontrol diri","Membuat tubuh lebih sehat","Membantu belajar lebih fokus"],a:0,e:"Otak remaja masih berkembang. Alkohol dapat mengganggunya dan membuat seseorang lebih mudah mengambil keputusan berisiko."},
+{q:"Salah satu risiko perilaku seksual berisiko pada remaja adalah…",o:["Tidak ada risiko jika dilakukan diam-diam","Kehamilan yang tidak direncanakan dan penularan penyakit menular seksual","Tubuh menjadi lebih kuat"],a:1,e:"Perilaku seksual berisiko bisa berdampak pada kesehatan, pendidikan, dan kondisi mental. Menunda dan berani menolak adalah pilihan yang aman."},
+{q:"Seseorang membuatmu tidak nyaman dengan sentuhan atau ajakan tertentu. Yang sebaiknya kamu lakukan?",o:["Diam saja supaya hubungan tidak putus","Menuruti supaya tidak dianggap kuno","Berani bilang tidak dan bercerita ke orang dewasa yang dipercaya"],a:2,e:"Tubuhmu adalah milikmu. Kamu berhak menolak, dan bercerita ke orang dewasa tepercaya adalah langkah yang berani."},
+{q:"Temanmu mulai terjerumus pergaulan berisiko. Langkah yang tepat?",o:["Merangkulnya, mengajak bercerita, dan membantu mencari bantuan","Menjauh dan menggosipkannya","Ikut-ikutan supaya tetap berteman"],a:0,e:"Dukungan teman sangat berarti. Kalian bisa menghubungi layanan seperti Healing119 (119 ext. 8) untuk konsultasi."}];
+var cv=document.getElementById("c"),g=cv.getContext("2d"),W=360,H=600,HZ=150,PY=500,LW=78;
+var ov=document.getElementById("ov"),st,order=[],IC=["🚬","🍺","💊"];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fresh(m){return{mode:m,dist:0,lane:1,x:0,jy:0,vy:0,lives:5,right:0,qi:0,obs:[],gate:null,nextRow:30,nextGate:170,wait:false,stun:0,flash:0,t:0}}
+function newGame(){st=fresh("run");order=Q.map(function(q){var o=sh(q.o.map(function(x,i){return{t:x,c:i===q.a}}));return{q:q.q,o:o,e:q.e}});hud();hide()}
+function show(h){ov.innerHTML=h;ov.style.display="flex"}
+function hide(){ov.style.display="none"}
+function hud(){var h="";for(var i=0;i<5;i++)h+=i<st.lives?"♥":"<i>♥</i>";document.getElementById("hr").innerHTML=h;
+document.getElementById("sc").textContent="Skor "+(Math.floor(st.dist)+st.right*100);
+document.getElementById("qn").textContent="Soal "+Math.min(st.qi+1,Q.length)+"/"+Q.length}
+function menu(){show('<div class="card"><h3>Gaul Run</h3><p>Siap berlari? Jelajahi jalur hutan, hindari rintangan, lalu jawab tantangan di setiap checkpoint.</p><p>Kamu punya <b>5 nyawa</b>. Jawaban salah mengurangi 1 nyawa, sedangkan tabrakan membuatmu tersandung.</p><button class="go" id="go">Mulai</button></div>');document.getElementById("go").onclick=newGame}
+function ask(){st.mode="quiz";var d=order[st.qi],L="ABC",h='<div class="card"><p class="k">Pertanyaan '+(st.qi+1)+' dari '+Q.length+'</p><h2>'+d.q+'</h2>';
+d.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+L[i]+". "+o.t+"</button>"});show(h+"</div>")}
+ov.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||st.mode!=="quiz"||b.disabled)return;var d=order[st.qi],i=+b.dataset.i,ok=d.o[i].c;
+var bs=ov.querySelectorAll(".opt");bs.forEach(function(x,k){x.disabled=true;if(d.o[k].c)x.classList.add("good");else if(k===i)x.classList.add("bad")});
+if(ok)st.right++;else{st.lives--;st.flash=.5}hud();
+var f=document.createElement("div");f.className="fb";f.innerHTML="<b>"+(ok?"Benar!":"Kurang tepat. Nyawa berkurang 1.")+"</b> "+d.e;
+var n=document.createElement("button");n.className="go";n.textContent="Lanjut";n.onclick=next;var c=ov.querySelector(".card");c.appendChild(f);c.appendChild(n);n.focus()});
+function next(){st.qi++;hud();if(st.lives<=0)return fin(false);if(st.qi>=Q.length)return fin(true);
+st.gate=null;st.wait=false;st.nextGate=st.dist+170;st.nextRow=st.dist+30;st.mode="run";hide()}
+function fin(w){st.mode="end";var s=Math.floor(st.dist)+st.right*100;
+show('<div class="card"><h3>'+(w?"Kamu berhasil! 🎉":"Nyawa habis")+'</h3><p>'+(w?"Kamu menjawab dengan baik dan sampai garis akhir.":"Jangan menyerah, pelajari lagi dan coba sekali lagi.")+'</p><p><b>Skor: '+s+'</b><br>Jawaban benar: '+st.right+' dari '+Q.length+'<br>Nyawa tersisa: '+Math.max(0,st.lives)+'</p><p>Mau tahu lebih banyak? Baca materinya di EduRemaja.id. Butuh bantuan? Hubungi Healing119 (119 ext. 8).</p><button class="go" id="ag">Main lagi</button></div>');document.getElementById("ag").onclick=newGame}
+function jump(){if(st.mode==="run"&&st.jy===0)st.vy=430}
+function mv(d){if(st.mode==="run")st.lane=Math.max(0,Math.min(2,st.lane+d))}
+document.addEventListener("keydown",function(e){var k=e.key;if(st.mode!=="run")return;if(k==="ArrowLeft"||k==="a"){mv(-1);e.preventDefault()}else if(k==="ArrowRight"||k==="d"){mv(1);e.preventDefault()}else if(k==="ArrowUp"||k==="w"||k===" "){jump();e.preventDefault()}});
+document.getElementById("bl").onclick=function(){mv(-1)};document.getElementById("br").onclick=function(){mv(1)};document.getElementById("bj").onclick=jump;
+var tx=0,ty=0,stg=document.getElementById("stg");
+stg.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stg.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>25)mv(dx>0?1:-1);else if(dy<-25)jump()},{passive:true});
+function spawnRow(){var n=Math.random()<.45?2:1,ls=sh([0,1,2]).slice(0,n);ls.forEach(function(l){var hi=n===1&&Math.random()<.35;st.obs.push({lane:l,z:72,hi:hi,ic:IC[Math.floor(Math.random()*3)],hit:false})})}
+function update(dt){var v=(14+Math.min(8,st.dist/120))*(st.stun>0?.55:1);st.dist+=v*dt;
+st.x+=(st.lane-1-st.x)*Math.min(1,dt*14);st.vy-=1300*dt;st.jy+=st.vy*dt;if(st.jy<=0){st.jy=0;st.vy=0}
+if(st.stun>0)st.stun-=dt;
+if(!st.wait){if(st.dist>=st.nextRow){spawnRow();st.nextRow=st.dist+24+Math.random()*12}
+if(st.dist>=st.nextGate){st.gate={z:72};st.wait=true}}
+st.obs.forEach(function(o){o.z-=v*dt;if(!o.hit&&o.z<.9&&o.z>-.6&&Math.abs(st.x-(o.lane-1))<.6&&(o.hi||st.jy<30)){o.hit=true;st.stun=.9}});
+st.obs=st.obs.filter(function(o){return o.z>-3});
+if(st.gate){st.gate.z-=v*dt;if(st.gate.z<=.4)ask()}hud()}
+var P=function(z){return 1/(1+z/9)},SX=function(l,s){return W/2+l*LW*s},SY=function(s){return HZ+(PY-HZ)*s};
+function quad(x1,y1,w1,x2,y2,w2){g.beginPath();g.moveTo(x1-w1,y1);g.lineTo(x1+w1,y1);g.lineTo(x2+w2,y2);g.lineTo(x2-w2,y2);g.closePath();g.fill()}
+function rr(x,y,w,h,r,fill){
+ g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+}
+function obst(o){
+ var s=P(o.z),x=SX(o.lane-1,s),y=SY(s);
+ g.save();g.globalAlpha=o.hit?.35:1;
+ g.fillStyle="rgba(12,25,19,.22)";g.beginPath();g.ellipse(x,y-2*s,31*s,7*s,0,0,Math.PI*2);g.fill();
+ if(o.hi){
+   var w=70*s,h=108*s;
+   rr(x-w/2,y-h,w,h,9*s,"#b84e43");
+   rr(x-w/2+5*s,y-h+5*s,w-10*s,14*s,5*s,"#f4c17a");
+   for(var i=0;i<3;i++)rr(x-w/2+4*s,y-h+28*s+i*23*s,w-8*s,8*s,3*s,"#f4d8ad");
+   g.fillStyle="#fff4dc";g.font="bold "+(23*s)+"px sans-serif";g.textAlign="center";g.fillText("!",x,y-h/2+9*s);
+ }else{
+   var w2=65*s,h2=48*s;
+   rr(x-w2/2,y-h2,w2,h2,7*s,"#bd874c");
+   rr(x-w2/2+4*s,y-h2+5*s,w2-8*s,7*s,3*s,"#e6b873");
+   g.strokeStyle="#80552f";g.lineWidth=3*s;g.beginPath();g.moveTo(x,y-h2+1*s);g.lineTo(x,y-2*s);g.stroke();
+   g.font=(25*s)+"px sans-serif";g.textAlign="center";g.fillText(o.ic,x,y-h2/2+10*s);
+ }
+ g.restore()
+}
+function gate(z){
+ var s=P(z),y=SY(s),a=SX(-1.7,s),b=SX(1.7,s);
+ g.save();g.shadowColor="#14251d";g.shadowBlur=12*s;
+ rr(a-8*s,y-150*s,16*s,150*s,6*s,"#e7c47b");
+ rr(b-8*s,y-150*s,16*s,150*s,6*s,"#e7c47b");
+ rr(a,y-148*s,b-a,48*s,9*s,"#214b3b");
+ g.shadowBlur=0;g.fillStyle="#fff4d9";g.font="800 "+(15*s)+"px sans-serif";g.textAlign="center";
+ g.fillText("✦  CHECKPOINT  ✦",(a+b)/2,y-118*s);g.restore()
+}
+function runner(){
+ var x=SX(st.x,1),b=PY-st.jy;
+ g.save();
+ if(st.stun>0&&Math.floor(st.t*20)%2)g.globalAlpha=.45;
+ var bob=st.jy>2?0:Math.sin(st.t*17)*3;
+ g.fillStyle="rgba(5,22,16,.28)";g.beginPath();g.ellipse(x,PY+2,22+Math.max(0,st.jy)*.025,7,0,0,Math.PI*2);g.fill();
+ g.translate(x,b+bob);g.scale(1.12,1.12);
+ var run=Math.sin(st.t*18),air=st.jy>2;
+ // legs and sneakers
+ g.strokeStyle="#263d32";g.lineWidth=7;g.lineCap="round";
+ g.beginPath();g.moveTo(-5,-28);g.lineTo(-8+run*8,-12);g.lineTo(-14+run*9,0);g.stroke();
+ g.beginPath();g.moveTo(5,-28);g.lineTo(8-run*8,-13);g.lineTo(15-run*9,0);g.stroke();
+ rr(-22+run*9,-4,13,6,3,"#e9bd68");rr(8-run*9,-4,15,6,3,"#e9bd68");
+ // body / hoodie
+ g.fillStyle="#244d3c";g.beginPath();g.moveTo(-14,-61);g.quadraticCurveTo(-17,-53,-13,-29);g.quadraticCurveTo(0,-23,14,-29);g.lineTo(14,-58);g.quadraticCurveTo(0,-68,-14,-61);g.fill();
+ g.fillStyle="#e8bd70";rr(-2,-58,4,22,2,"#e8bd70");
+ // arms swinging
+ g.strokeStyle="#9b6848";g.lineWidth=6;
+ g.beginPath();g.moveTo(-12,-55);g.lineTo(-19-run*7,-40+run*3);g.stroke();
+ g.beginPath();g.moveTo(12,-55);g.lineTo(19+run*7,-42-run*3);g.stroke();
+ // neck and face
+ rr(-5,-69,10,10,3,"#a96f4d");
+ g.fillStyle="#b77b58";g.beginPath();g.arc(0,-78,14,0,Math.PI*2);g.fill();
+ // hair
+ g.fillStyle="#30251f";g.beginPath();g.arc(0,-83,14,Math.PI,Math.PI*2);g.lineTo(14,-77);g.quadraticCurveTo(7,-82,3,-78);g.lineTo(-11,-76);g.closePath();g.fill();
+ g.fillStyle="#fff4dc";g.beginPath();g.arc(5,-78,1.7,0,Math.PI*2);g.fill();
+ g.restore()
+}
+function draw(){
+ // sky
+ var gr=g.createLinearGradient(0,0,0,HZ);gr.addColorStop(0,"#8db9c4");gr.addColorStop(1,"#d9e6d6");g.fillStyle=gr;g.fillRect(0,0,W,HZ);
+ // soft clouds drifting
+ for(var c=0;c<4;c++){
+   var cx=((c*112-st.t*10)%450+450)%450-40,cy=27+(c%2)*31;
+   g.fillStyle="rgba(255,255,245,.62)";g.beginPath();g.arc(cx,cy,13,0,7);g.arc(cx+15,cy-7,17,0,7);g.arc(cx+33,cy,12,0,7);g.fill()
+ }
+ // distant hills
+ g.fillStyle="#91ad83";g.beginPath();g.moveTo(0,HZ);for(var h=0;h<=8;h++)g.lineTo(h*52,HZ-16-Math.sin(h*1.8)*16);g.lineTo(W,HZ);g.fill();
+ g.fillStyle="#6c916b";g.beginPath();g.moveTo(0,HZ);for(var h2=0;h2<=9;h2++)g.lineTo(h2*44,HZ-5-Math.cos(h2*1.4)*12);g.lineTo(W,HZ);g.fill();
+ // forest floor
+ var ground=g.createLinearGradient(0,HZ,0,H);ground.addColorStop(0,"#476e4d");ground.addColorStop(1,"#1d4938");g.fillStyle=ground;g.fillRect(0,HZ,W,H-HZ);
+ // perspective road
+ var bs=(H-HZ)/(PY-HZ),rw=1.55*LW;
+ g.fillStyle="#b6a88a";g.beginPath();g.moveTo(W/2,HZ);g.lineTo(W/2+rw*bs,H);g.lineTo(W/2-rw*bs,H);g.closePath();g.fill();
+ g.fillStyle="#777d69";g.beginPath();g.moveTo(W/2,HZ);g.lineTo(W/2+(rw-8)*bs,H);g.lineTo(W/2-(rw-8)*bs,H);g.closePath();g.fill();
+ // road glow / lane dashes
+ var d8=st.dist%8;
+ for(var k=0;k<12;k++){
+   var z1=k*8-d8,z2=z1+3.2;if(z2<0)continue;z1=Math.max(z1,0);
+   var s1=P(z1),s2=P(z2);
+   [-.5,.5].forEach(function(l){quad(SX(l,s1),SY(s1),1.7*s1,SX(l,s2),SY(s2),1.7*s2)})
+ }
+ // trees with layered canopies
+ var d12=st.dist%12;
+ for(var m=0;m<10;m++){
+   var zz=m*12-d12;if(zz<-2)continue;var s=P(zz),y=SY(s);
+   [-2.45,2.45].forEach(function(l,idx){
+     var x=SX(l,s);
+     g.fillStyle="#624a32";rr(x-4*s,y-29*s,8*s,30*s,3*s,"#624a32");
+     g.fillStyle=idx?"#285b3d":"#356b43";g.beginPath();g.arc(x,y-47*s,20*s,0,7);g.fill();
+     g.fillStyle="#4c8050";g.beginPath();g.arc(x-7*s,y-55*s,12*s,0,7);g.fill();
+     g.fillStyle="rgba(223,205,142,.22)";g.beginPath();g.arc(x-7*s,y-60*s,5*s,0,7);g.fill()
+   })
+ }
+ // little roadside flowers
+ for(var f=0;f<18;f++){
+   var fx=(f*47+st.dist*13)%390-15,fy=HZ+30+(f*31)%190;
+   if(fx<8||fx>W-8) {g.fillStyle="#e9bd68";g.beginPath();g.arc(fx,fy,2.2,0,7);g.fill()}
+ }
+ var L=st.obs.slice().sort(function(a,b){return b.z-a.z}),dn=false;
+ if(st.gate)L.push({gate:1,z:st.gate.z});L.sort(function(a,b){return b.z-a.z});
+ L.forEach(function(o){if(!dn&&o.z<=0){runner();dn=true}if(o.gate)gate(o.z);else obst(o)});
+ if(!dn)runner();
+ // vignette
+ var vg=g.createRadialGradient(W/2,H/2,120,W/2,H/2,420);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(8,28,20,.22)");g.fillStyle=vg;g.fillRect(0,0,W,H);
+ if(st.flash>0){g.fillStyle="rgba(232,121,99,"+Math.min(.32,st.flash)+")";g.fillRect(0,0,W,H)}
+}
+st=fresh("menu");hud();menu();
+var lt=0;function loop(ts){var dt=Math.min(.05,(ts-lt)/1000||0);lt=ts;st.t+=dt;if(st.flash>0)st.flash-=dt;if(st.mode==="run")update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
